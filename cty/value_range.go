@@ -516,8 +516,13 @@ func commonRange(a, b ValueRange) ValueRange {
 		if !ok {
 			break
 		}
-		newMin := mostNumberValue(Value.LessThan, aRfn.min, bRfn.min)
-		newMax := mostNumberValue(Value.GreaterThan, aRfn.max, bRfn.max)
+		var newMin, newMax Value
+		if aRfn.min != NilVal && bRfn.min != NilVal {
+			newMin = mostNumberValue(Value.LessThan, aRfn.min, bRfn.min)
+		}
+		if aRfn.max != NilVal && bRfn.max != NilVal {
+			newMax = mostNumberValue(Value.GreaterThan, aRfn.max, bRfn.max)
+		}
 		if (newMin != NilVal && newMin != NegativeInfinity) || (newMax != NilVal && newMax != PositiveInfinity) {
 			// For simplicity we currently always return inclusive bounds here,
 			// which means our result is potentially slightly looser than it

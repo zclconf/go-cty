@@ -691,8 +691,8 @@ func (r *refinementNumber) rawEqual(other unknownValRefinement) bool {
 		return (r.refinementNullable.rawEqual(&other.refinementNullable) &&
 			r.min.RawEquals(other.min) &&
 			r.max.RawEquals(other.max) &&
-			r.minInc == other.minInc &&
-			r.maxInc == other.maxInc)
+			(r.min == NilVal || r.minInc == other.minInc) &&
+			(r.max == NilVal || r.maxInc == other.maxInc))
 	}
 }
 

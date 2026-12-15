@@ -3651,6 +3651,32 @@ func TestValueCond(t *testing.T) {
 				NewValue().Mark("t").Mark("f"),
 		},
 		{
+			UnknownVal(Bool),
+			UnknownVal(Number).Refine().
+				NumberRangeUpperBound(NumberIntVal(10), true).
+				NewValue(),
+			UnknownVal(Number).Refine().
+				NumberRangeLowerBound(NumberIntVal(0), true).
+				NumberRangeUpperBound(NumberIntVal(5), true).
+				NewValue(),
+			UnknownVal(Number).Refine().
+				NumberRangeUpperBound(NumberIntVal(10), true).
+				NewValue(),
+		},
+		{
+			UnknownVal(Bool),
+			UnknownVal(Number).Refine().
+				NumberRangeLowerBound(NumberIntVal(0), true).
+				NumberRangeUpperBound(NumberIntVal(5), true).
+				NewValue(),
+			UnknownVal(Number).Refine().
+				NumberRangeUpperBound(NumberIntVal(10), true).
+				NewValue(),
+			UnknownVal(Number).Refine().
+				NumberRangeUpperBound(NumberIntVal(10), true).
+				NewValue(),
+		},
+		{
 			True.Mark("?"),
 			StringVal("yes"),
 			StringVal("no"),

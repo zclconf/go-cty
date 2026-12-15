@@ -1,5 +1,6 @@
 # 1.20.1
 
+- Functions with "unknown choice" behaviors, such as `cty.Value.Cond`, no longer panic when one of the possible choices is a number that is refined with a bound on only one end of its numeric range. ([#232](https://github.com/zclconf/go-cty/issues/232))
 
 # 1.20.0
 

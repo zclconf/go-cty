@@ -577,6 +577,58 @@ func TestUnknownChoice(t *testing.T) {
 		},
 		{
 			[]Value{
+				UnknownVal(Number).Refine().
+					NumberRangeUpperBound(NumberIntVal(10), true).
+					NewValue(),
+				UnknownVal(Number).Refine().
+					NumberRangeLowerBound(NumberIntVal(0), true).
+					NumberRangeUpperBound(NumberIntVal(5), true).
+					NewValue(),
+			},
+			UnknownVal(Number).Refine().NumberRangeUpperBound(NumberIntVal(10), true).NewValue(),
+			UnknownVal(Number).Refine().NumberRangeUpperBound(NumberIntVal(10), true).NewValue(),
+		},
+		{
+			[]Value{
+				UnknownVal(Number).Refine().
+					NumberRangeLowerBound(NumberIntVal(0), true).
+					NumberRangeUpperBound(NumberIntVal(5), true).
+					NewValue(),
+				UnknownVal(Number).Refine().
+					NumberRangeUpperBound(NumberIntVal(10), true).
+					NewValue(),
+			},
+			UnknownVal(Number).Refine().NumberRangeUpperBound(NumberIntVal(10), true).NewValue(),
+			UnknownVal(Number).Refine().NumberRangeUpperBound(NumberIntVal(10), true).NewValue(),
+		},
+		{
+			[]Value{
+				UnknownVal(Number).Refine().
+					NumberRangeLowerBound(NumberIntVal(-10), true).
+					NewValue(),
+				UnknownVal(Number).Refine().
+					NumberRangeLowerBound(NumberIntVal(0), true).
+					NumberRangeUpperBound(NumberIntVal(5), true).
+					NewValue(),
+			},
+			UnknownVal(Number).Refine().NumberRangeLowerBound(NumberIntVal(-10), true).NewValue(),
+			UnknownVal(Number).Refine().NumberRangeLowerBound(NumberIntVal(-10), true).NewValue(),
+		},
+		{
+			[]Value{
+				UnknownVal(Number).Refine().
+					NumberRangeLowerBound(NumberIntVal(0), true).
+					NumberRangeUpperBound(NumberIntVal(5), true).
+					NewValue(),
+				UnknownVal(Number).Refine().
+					NumberRangeLowerBound(NumberIntVal(-10), true).
+					NewValue(),
+			},
+			UnknownVal(Number).Refine().NumberRangeLowerBound(NumberIntVal(-10), true).NewValue(),
+			UnknownVal(Number).Refine().NumberRangeLowerBound(NumberIntVal(-10), true).NewValue(),
+		},
+		{
+			[]Value{
 				StringVal("boop:1"),
 				StringVal("boop:2"),
 			},
