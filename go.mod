@@ -5,7 +5,7 @@ require (
 	github.com/apparentlymart/go-textseg/v17 v17.0.1
 	github.com/google/go-cmp v0.3.1
 	github.com/vmihailenco/msgpack/v5 v5.3.5
-	golang.org/x/text v0.11.0
+	golang.org/x/text v0.39.0
 )
 
 require (
@@ -13,4 +13,4 @@ require (
 	github.com/vmihailenco/tagparser/v2 v2.0.0 // indirect
 )
 
-go 1.25
+go 1.25.0
